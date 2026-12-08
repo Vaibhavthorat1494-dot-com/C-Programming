@@ -20,13 +20,12 @@ int Product(int Arr[] , int iLength )
        
     for(iCnt = 0; iCnt < iLength; iCnt++)
     {
-       if(Arr[iCnt] == )
+       if(Arr[iCnt] % 2 == 1)
        {
-            i = iCnt;
+            iOdd = iOdd * Arr[iCnt];
        }
-       
     }
-   return i ;
+   return iOdd ;
 }
 
 int main()
