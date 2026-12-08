@@ -7,7 +7,7 @@
 //  Input           : Integer Array , Integer
 //  Output          : Integer
 //  Description     : Accept the Array from user and return
-//                    the Frequency of all elements which are even.       
+//                    the Difference Between  Frequency of all elements which are even and odd.       
 //  Date            : 8/12/2026
 //  Author          : Vaibhav Babasaheb Thorat
 //
