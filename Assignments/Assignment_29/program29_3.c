@@ -5,7 +5,7 @@
 
 //////////////////////////////////////////////////
 //
-//  Function Name   : Frequency
+//  Function Name   : Check
 //  Input           : Integer Array , Integer
 //  Output          : Integer
 //  Description     : Accept the Array from user and return
