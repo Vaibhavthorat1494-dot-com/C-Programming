@@ -1,1 +1,120 @@
+# include <stdio.h>
+# include <stdlib.h>
 
+//////////////////////////////////////////////////
+//
+//  Function Name   : Reverse
+//  Input           : Integer
+//  Output          : Integer 
+//  Description     : Reverse Digit of Element in Singly Linear linked list .
+//                    
+//  Date            : 25/12/2026
+//  Author          : Vaibhav Babasaheb Thorat
+//
+//////////////////////////////////////////////////
+
+typedef struct node 
+{
+    int data;
+    struct node * next ; 
+
+}NODE , * PNODE , **PPNODE;
+
+void InsertFirst (PPNODE first , int iNo)
+{
+    PNODE newn = NULL;
+
+    newn = (PNODE)malloc(sizeof(NODE));
+
+    newn->data = iNo;
+    newn->next = NULL;
+
+    if(* first == NULL)
+    {
+        * first = newn;
+    }
+    else
+    {
+        newn->next = * first;
+        * first = newn;
+    }
+}
+
+void Display(PNODE first)
+{
+    PNODE temp = NULL;
+
+    temp  = first;
+
+    while (temp != NULL)
+    {
+        printf("| %d | ->",temp->data);
+        temp = temp->next;
+    }
+    printf("NULL\n");
+}
+
+int Count(PNODE first)
+{
+    int iCount =  0;
+    PNODE temp = NULL;
+
+    temp  = first;
+
+    while (temp != NULL)
+    {
+       iCount++;
+        temp = temp->next;
+    }
+    return iCount;
+}
+
+void Reverse(PNODE first)
+{
+    PNODE temp = NULL;
+    int iDigit = 0;
+    int iNo = 0;
+    int iReverse = 0;
+
+
+    temp = first;
+
+    while (temp != NULL)
+    {
+        iNo = temp->data;
+        iReverse = 0;
+        while (iNo != 0)
+        {
+             iDigit = iNo % 10;
+            iReverse = (iReverse * 10) + iDigit;
+            iNo = iNo / 10;
+        }
+       
+        printf("%d\t",iReverse);
+        temp = temp ->next;
+    }  
+    
+    printf("\n");
+}
+
+int main()
+{
+    PNODE head = NULL;
+    int iRet = 0;
+
+    InsertFirst(& head , 89 );
+    InsertFirst(& head , 6 );
+    InsertFirst(& head , 41 );
+    InsertFirst(& head , 17 );
+    InsertFirst(& head , 28 );
+    InsertFirst(& head , 11 );
+
+    Display(head);
+    
+    iRet = Count(head);
+    printf("NUMBER OF NODDE : %d \n",iRet);
+
+    Reverse(head);
+
+    return EXIT_SUCCESS;
+}
